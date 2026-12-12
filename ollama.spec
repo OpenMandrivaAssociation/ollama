@@ -17,7 +17,6 @@ Source3:	%{name}.sysusers
 BuildRequires:	golang
 BuildRequires:	compiler(go-compiler)
 # go-sqlite3 (and optional native GPU probe) need a C compiler
-BuildRequires:	clang
 BuildRequires:	pkgconfig(systemd)
 BuildRequires:	systemd-rpm-macros
 # Inference is the cooker llama.cpp package (PGO, system ggml, Vulkan/ROCm
