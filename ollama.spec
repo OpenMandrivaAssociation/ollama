@@ -1,6 +1,6 @@
 %undefine _debugsource_packages
 Name:		ollama
-Version:	0.40.22
+Version:	0.40.24
 Release:	1
 Summary:	Tool for running AI models on-premise
 License:	MIT
@@ -10,7 +10,7 @@ Source0:	https://github.com/ollama/ollama/archive/refs/tags/v%{version}/%{name}-
 # Generated inside the source tree (ABF has no network):
 #	go mod vendor
 #	tar cJf ../godeps-for-ollama-VERSION.tar.xz vendor
-# 0.40.22 regenerates the vendor tree. go.mod asks for Go 1.26.11.
+# 0.40.24 regenerates the vendor tree. go.mod asks for Go 1.26.12.
 Source1:	godeps-for-ollama-%{version}.tar.xz
 Source2:	ollama.service
 Source3:	%{name}.sysusers
@@ -22,15 +22,15 @@ BuildRequires:	systemd-rpm-macros
 # Inference is the cooker llama.cpp package (PGO, system ggml, Vulkan/ROCm
 # via ggml-backend-*). Do not FetchContent the LLAMA_CPP_VERSION pin.
 # 0.5.0+ carries Ollama's GGUF translation layer (llama/compat/).
-# 0.40.22 pins upstream llama.cpp b13085. Packaged llama-cpp 1.1.1
+# 0.40.24 pins upstream llama.cpp b13448. Packaged llama-cpp 1.1.1
 # is nightly b12977. Linux inference is still llama-server. The flags
 # this release passes still exist there (--no-webui, --offline,
 # --kv-unified, --cache-ram, --flash-attn, --load-mode including
 # mmap/dio/none, --no-host, --context-shift, --mmproj,
-# --no-mmproj-offload, --spec-type, --spec-draft-backend-sampling,
-# --image-min-tokens, --image-max-tokens, --no-log-prefix,
-# --no-log-timestamps) and so do /completion, /health, /tts, /tokenize
-# and /apply-template. Do not FetchContent that pin.
+# --no-mmproj-offload, --spec-type, --spec-draft-n-max,
+# --spec-draft-backend-sampling, --image-min-tokens, --image-max-tokens,
+# --no-log-prefix, --no-log-timestamps) and so do /completion, /health,
+# /tts, /tokenize and /apply-template. Do not FetchContent that pin.
 # Qwen4 needs llama-server from llama-cpp 1.1.1.
 Requires:	llama-cpp-server >= 1.1.1
 # llama-quantize is used by `ollama create` (lives in the examples subpackage)
@@ -52,7 +52,7 @@ Inference is provided by the system llama-cpp package
 
 # RPM libdir is lib64. Upstream linux discovery looks at ../lib/ollama
 # (/usr/lib/ollama when the binary is /usr/bin/ollama). Add the lib64
-# candidate in front of that search. Do not replace ml/path.go: 0.40.22
+# candidate in front of that search. Do not replace ml/path.go: 0.40.24
 # computes LibOllamaPath from findLibOllamaPath. The linux case still
 # starts with ../lib/ollama; this snippet inserts ../lib64/ollama in
 # front of it and fails if that pattern is missing.
